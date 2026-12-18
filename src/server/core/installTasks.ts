@@ -2,6 +2,7 @@ import { scheduler } from "@devvit/web/server";
 import { AppSetting, SchedulerJob } from "./constants";
 import { SendReminderJobData } from "../tasks";
 import { UpgradeNotifierData } from "@fsvreddit/fsv-devvit-web-helpers";
+import { setReminderCron } from "./sendReminders";
 
 export async function handleAppInstallorUpgrade () {
     const allowedJobs = Object.values(SchedulerJob) as string[];
@@ -14,13 +15,17 @@ export async function handleAppInstallorUpgrade () {
     let randomMinute = Math.floor(Math.random() * 60);
     let randomHour = Math.floor(Math.random() * 24);
 
+    const reminderCron = `${randomMinute} ${randomHour} * * *`;
+
     await scheduler.runJob<SendReminderJobData>({
         name: SchedulerJob.SendReminderJob,
-        cron: `${randomMinute} ${randomHour} * * *`,
+        cron: reminderCron,
         data: {
             type: "cron",
         },
     });
+
+    await setReminderCron(reminderCron);
 
     randomMinute = Math.floor(Math.random() * 60);
     randomHour = Math.floor(Math.random() * 24);

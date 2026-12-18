@@ -2,12 +2,13 @@ import { reddit, redis, ScheduledJob, scheduler, settings } from "@devvit/web/se
 import { addSeconds, subSeconds } from "date-fns";
 import pluralize from "pluralize";
 import json2md from "json2md";
-import { AppSetting, formatDateForLogs, SchedulerJob, SEND_REMINDER_CRON } from ".";
+import { AppSetting, formatDateForLogs, SchedulerJob } from ".";
 import { CronExpressionParser } from "cron-parser";
 import { SendReminderJobData } from "../tasks/sendReminderJob";
 
 const REMINDER_QUEUE = "reminderQueue";
 const REMINDER_USERNAMES = "reminderUsernames";
+const REMINDER_CRON_KEY = "reminderCron";
 
 export async function getReminderQueueSize (): Promise<number> {
     return redis.zCard(REMINDER_QUEUE);
@@ -35,6 +36,14 @@ export async function getConversationReminderDate (conversationId: string): Prom
     }
 }
 
+export async function setReminderCron (cron: string) {
+    await redis.set(REMINDER_CRON_KEY, cron);
+}
+
+async function getReminderCron (): Promise<string | undefined> {
+    return redis.get(REMINDER_CRON_KEY);
+}
+
 export async function queueAdhocTask () {
     const reminderQueue = await redis.zRange(REMINDER_QUEUE, 0, 0);
     const firstReminder = reminderQueue.shift();
@@ -48,11 +57,14 @@ export async function queueAdhocTask () {
         nextReminderDue = new Date();
     }
 
-    const nextScheduledJob = CronExpressionParser.parse(SEND_REMINDER_CRON).next().toDate();
+    const reminderCron = await getReminderCron();
+    if (reminderCron) {
+        const nextScheduledJob = CronExpressionParser.parse(reminderCron).next().toDate();
 
-    if (nextReminderDue > subSeconds(nextScheduledJob, 30)) {
-        console.log(`Queue Adhoc Job: Next scheduled run (${formatDateForLogs(nextScheduledJob)}) is due too soon before the next reminder (${formatDateForLogs(nextReminderDue)})`);
-        return;
+        if (nextReminderDue > subSeconds(nextScheduledJob, 30)) {
+            console.log(`Queue Adhoc Job: Next scheduled run (${formatDateForLogs(nextScheduledJob)}) is due too soon before the next reminder (${formatDateForLogs(nextReminderDue)})`);
+            return;
+        }
     }
 
     // Check for any existing adhoc jobs

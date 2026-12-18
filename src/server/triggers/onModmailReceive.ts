@@ -3,7 +3,7 @@ import { OnModMailRequest, TriggerResponse } from "@devvit/web/shared";
 import { Context } from "hono";
 import { cancelReminder, formatDateForLogs, formatDateForModmail, getConversationReminderDate, parseCancellation, parseCommandDate, queueReminder } from "../core";
 import json2md from "json2md";
-import { hasTriggerBeenHandled } from "@fsvreddit/fsv-devvit-web-helpers";
+import { hasEventBeenHandled } from "@fsvreddit/fsv-devvit-web-helpers";
 
 export const onModmailReceive = async (c: Context) => {
     const event = await c.req.json<OnModMailRequest>();
@@ -48,7 +48,7 @@ export const onModmailReceive = async (c: Context) => {
         return c.json<TriggerResponse>({ message: "no action needed" }, 200);
     }
 
-    if (await hasTriggerBeenHandled(event.messageId, { verboseLogs: true })) {
+    if (await hasEventBeenHandled(event.messageId, { verboseLogs: true })) {
         console.log(`Modmail: Message ${event.messageId} already handled, duplicate trigger?`);
         return c.json<TriggerResponse>({ message: "duplicate trigger" }, 200);
     }
