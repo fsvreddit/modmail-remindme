@@ -28,7 +28,7 @@ Use the same command with "cancel" after e.g. `RemindMe! cancel`. Again, the app
 
 For older changes, please see the [full changelog](https://github.com/fsvreddit/modmail-remindme/blob/main/changelog.md)
 
-## v1.3.2
+## v1.3.3
 
 * Add upgrade notifier feature
 * Update Devvit and dependencies
