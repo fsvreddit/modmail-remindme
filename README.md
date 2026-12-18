@@ -35,4 +35,4 @@ For older changes, please see the [full changelog](https://github.com/fsvreddit/
 
 ## About this app
 
-This app is open source under the BSD 3-Clause licence. The source code can be found [here](https://github.com/fsvreddit/modmail-remindme).
+This app is open source under the BSD 3-Clause licence. [The source code can be found on GitHub](https://github.com/fsvreddit/modmail-remindme).
