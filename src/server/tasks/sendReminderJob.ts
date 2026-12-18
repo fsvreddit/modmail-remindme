@@ -5,8 +5,8 @@ import { hasEventBeenHandled } from "@fsvreddit/fsv-devvit-web-helpers";
 import { addMinutes } from "date-fns";
 
 export type SendReminderJobData = {
-    type?: "adhoc" | "cron";
-    jobGuid: string;
+    type: "adhoc" | "cron";
+    jobGuid?: string;
 };
 
 export const sendReminderJob = async (context: Context) => {

@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.3.0
+
+* Add ability to abbreviate time units e.g. `RemindMe! 1w` is the same as writing `RemindMe! 1 week`.
+
 ## v1.2.5
 
 * Mitigate against duplicate reminders from being sent if the Dev Platform is having issues

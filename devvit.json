@@ -7,17 +7,13 @@
     },
     "triggers": {
         "onModMail": "/internal/triggers/modmail",
+        "onAppInstall": "/internal/triggers/app-install",
         "onAppUpgrade": "/internal/triggers/app-upgrade"
     },
     "scheduler": {
         "tasks": {
-            "sendReminderJob": {
-                "endpoint": "/internal/tasks/send-reminder-job",
-                "cron": "0 1 * * *",
-                "data": {
-                    "type": "cron"
-                }
-            }
+            "sendReminderJob": "/internal/tasks/send-reminder-job",
+            "upgradeNotifier": "/internal/tasks/upgrade-notifier"
         }
     },
     "permissions": {
@@ -33,6 +29,12 @@
                 "type": "boolean",
                 "label": "Send reminders for deleted, suspended and shadowbanned accounts",
                 "helpText": "If enabled, reminders will be sent even if the account has been deleted, suspended or shadowbanned.",
+                "defaultValue": true
+            },
+            "upgradeNotifier": {
+                "type": "boolean",
+                "label": "Enable upgrade notifications",
+                "helpText": "If enabled, you will receive notifications about app upgrades.",
                 "defaultValue": true
             }
         }

@@ -28,9 +28,10 @@ Use the same command with "cancel" after e.g. `RemindMe! cancel`. Again, the app
 
 For older changes, please see the [full changelog](https://github.com/fsvreddit/modmail-remindme/blob/main/changelog.md)
 
-## v1.3.0
+## v1.3.1
 
-* Add ability to abbreviate time units e.g. `RemindMe! 1w` is the same as writing `RemindMe! 1 week`.
+* Add upgrade notifier feature
+* Update Devvit and dependencies
 
 ## About this app
 
